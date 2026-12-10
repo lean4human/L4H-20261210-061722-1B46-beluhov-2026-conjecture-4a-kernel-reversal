@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061722-1B46-beluhov-2026-conjecture-4a-kernel-reversal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type of order $n=n_1+n_2+n_3$. Thus its entries are pairwise distinct positive integers and $\\gcd(n_1,n_2,n_3)=1$. Work over the rational function field $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ in three independent indeterminates. In the polynomial ring $K[x_0,\\ldots,x_{n-1}]$, put\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\n\nLet $\\Upsilon^{\\boxtimes}$ be the $K$-linear span of the monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative integer exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\nFor odd $n$, also impose the following two conditions.\n$$\n\\sum_{\\substack{0\\le i<n\\\\2\\mid i}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\2\\nmid i}}d_i=\\frac{n-1}{2}.\n$$\n\nDefine the linear map $\\phi_t$ on $\\Upsilon^{\\boxtimes}$ by the following formula.\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t).\n$$\nWrite $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$. For every proper type $t$, does every $\\Phi\\in\\Omega_t^{\\boxtimes}$ satisfy the following identity?\n$$\n\\Phi(x_0,x_1,\\ldots,x_{n-1})=\\Phi(x_{n-1},x_{n-2},\\ldots,x_0).\n$$",
+          "title": "Beluhov’s Conjecture 4(a) on reversal symmetry in the Gale–Robinson restricted kernel",
+          "value": "The conjecture asks whether every numerator in the gauge-restricted invariant space is unchanged when the seed is read backwards."
+        },
+        "zh": {
+          "statement": "设 $t=(n_1,n_2,n_3)$ 是阶数为 $n=n_1+n_2+n_3$ 的适当 Gale–Robinson 类型，即三项都是正整数、两两不同，且 $\\gcd(n_1,n_2,n_3)=1$。取三个独立不定元上的有理函数域 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$。在多项式环 $K[x_0,\\ldots,x_{n-1}]$ 中令\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\n\n令 $\\Upsilon^{\\boxtimes}$ 为下述单项式 $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ 在 $K$ 上的线性张成空间，其中指数为非负整数且满足\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\n若 $n$ 为奇数，再要求\n$$\n\\sum_{\\substack{0\\le i<n\\\\2\\mid i}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\2\\nmid i}}d_i=\\frac{n-1}{2}.\n$$\n\n在 $\\Upsilon^{\\boxtimes}$ 上定义线性映射 $\\phi_t$ 如下。\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t).\n$$\n记 $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$。对每个适当类型 $t$ 和每个 $\\Phi\\in\\Omega_t^{\\boxtimes}$，是否都有下列恒等式？\n$$\n\\Phi(x_0,x_1,\\ldots,x_{n-1})=\\Phi(x_{n-1},x_{n-2},\\ldots,x_0).\n$$",
+          "title": "Gale–Robinson 受限核的变量倒序对称性（Beluhov 猜想 4(a)）",
+          "value": "该猜想问的是，在受规范变换约束的不变量空间中，种子变量倒序时每个不变量的多项式分子是否都保持不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Beluhov"
+        ],
+        "locator": "§10, Conjecture 4(a), printed and PDF p. 24. The paragraph immediately before Conjecture 3 specifies the parity-dependent gauge space and the restricted kernel.",
+        "path": "README.md",
+        "prior_credit": "Beluhov poses the general assertion in Conjecture 4(a). His explicit bases in §5 give the reversal symmetry at orders six and seven, since reversal matches exponent tuples at equal coefficients in Tables 1–4 and fixes the product of the seed variables. On p. 25 he reports a basis coefficient pattern for proper types through order nine.",
+        "revision": "47cc1d654d27266ee53824c0f83d6a78ee1d4428",
+        "sha256": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c"
+      },
+      "state": "preparing",
+      "target_digest": "aed1965f9b765dd68e3c029fea87b6001260961e969bdeec3e5f8a318b3e4e7e"
+    }
+  }
 }
