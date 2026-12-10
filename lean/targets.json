@@ -24,6 +24,30 @@
           "value": "该猜想问的是，在受规范变换约束的不变量空间中，种子变量倒序时每个不变量的多项式分子是否都保持不变。"
         }
       },
+      "review": {
+        "boundary_cases": "Properness forces n at least six and keeps all recurrence indices in range. The odd-order branch uses both parity sums. The last shifted variable is the quadratic, and the odd middle seed index is fixed.",
+        "correspondence": {
+          "conclusion": "Each polynomial in that restricted kernel equals its reversal, with its coefficient field fixed and each seed index sent to the opposite index.",
+          "correspondence": "The frozen lean target quantifies over proper GRType values and their restricted kernel members. It encodes the source equality using the coefficient-linear algebra evaluation at the reversed indices.",
+          "definitions": "The source recurrence determines the three-term quadratic. Sections 2 and 5 determine the gauge equations, homogenized substitution and kernel of the restricted linear map.",
+          "hypotheses": "The type has positive pairwise distinct entries and aggregate gcd one. The polynomial belongs to the kernel within the order-parity gauge span over three independent parameters.",
+          "reviewer": "site-review-83rgRH_hMzBYafsWipH0u88llD3sO9jxLp_txKpVhlY",
+          "scope": "The review covers the universal statement of Conjecture 4(a) for every proper type. The dimension prediction in Conjecture 3, part 4(b) and the p. 25 unit-coefficient strengthening have their own source coordinates.",
+          "source_statement": "The source is Beluhov, arXiv:2602.24239v2, §10, p. 24, Conjecture 4(a), with the gauge and restricted-kernel setup in the paragraph immediately before Conjecture 3."
+        },
+        "dependencies": "The correspondence uses the fixed paper’s §§2, 5 and 10 and the frozen README and Lean sources. Local review is textual, with target elaboration and acceptance assigned to the server.",
+        "domains": "The ordered type entries and exponent weights are natural numbers. Seed variables range over Fin n. The polynomial coefficients lie in the fraction field of the rational polynomial ring in three independent parameters.",
+        "evidence": {
+          "audit_sha256": "eb96557f8a655d7c397e1d5a8eed61b9b3acd67700897431e978009bf4979e17",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5bc7fb44333ec9a42c63f7ffdc006ee55de3adf458c60840070dd038b930ce2"
+        },
+        "nonvacuity": "The proper types (1, 2, 3) and (1, 2, 4) realize both parities. For every proper type the nonzero seed product belongs to the restricted kernel and is fixed by reversal.",
+        "preparer": "site-publication-47cc1d654d27266ee53824c0f83d6a78ee1d4428",
+        "reviewer": "site-review-83rgRH_hMzBYafsWipH0u88llD3sO9jxLp_txKpVhlY",
+        "source_sha256": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c",
+        "target_digest": "aed1965f9b765dd68e3c029fea87b6001260961e969bdeec3e5f8a318b3e4e7e"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "47cc1d654d27266ee53824c0f83d6a78ee1d4428",
         "sha256": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aed1965f9b765dd68e3c029fea87b6001260961e969bdeec3e5f8a318b3e4e7e"
     }
   }
