@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least proper order is six. The predicate excludes zero entries, repetitions and nonprimitive triples, and permits a common divisor for a pair.",
+      "clause": "proper_type",
+      "conclusion": "Every proper type is subject to the same reversal assertion for its own restricted kernel.",
+      "definitions": "The order is the sum of the three coordinates. Nested natural-number gcd computes their aggregate gcd.",
+      "dependencies": "Section 10 defines the triple and primitivity on p. 23 and properness on p. 24.",
+      "hypotheses": "All entries are positive, their aggregate gcd is one, and the three pairwise inequalities hold.",
+      "nonvacuity": "The type (1, 2, 3) is proper at order six, and (1, 2, 4) is proper at order seven.",
+      "quantifiers": "The outer forall ranges over ordered triples of natural numbers. Its implication restricts the conclusion to all proper types.",
+      "scope_and_credit": "These criteria are Beluhov’s definition of the setting for Conjecture 4(a). The dimension equality of Conjecture 3 is a separate assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient field admits rational function coefficients with nonzero denominators. The seed variables are polynomial variables.",
+      "clause": "coefficient_field",
+      "conclusion": "The ambient seed ring is the multivariate polynomial ring over this field, with exactly one variable for each index from zero to n minus one.",
+      "definitions": "The fraction ring of the rational polynomial ring at three indices is the rational function field. The three mapped variables are its coordinate generators.",
+      "dependencies": "Section 2, p. 5, uses the fraction field of the integer polynomial ring. Clearing rational denominators identifies this field with the stated rational function field in the three active coordinates.",
+      "hypotheses": "The three recurrence parameters are algebraically independent over the rationals.",
+      "nonvacuity": "The fraction field is nontrivial. Its constants and the seed variables give well-defined ambient polynomials at every proper order.",
+      "quantifiers": "The coefficient field is fixed for each type. Every polynomial variable assignment in the target is formal, and the coefficients remain indeterminates.",
+      "scope_and_credit": "Beluhov’s formal master-sequence parameters provide the coefficients here. Separate realizations with numerical coefficients are used elsewhere in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a coordinate equals its complementary sum, that term is a permitted square. Each call to the seed-variable helper uses an in-range index.",
+      "clause": "recurrence_quadratic",
+      "conclusion": "The quadratic is the right-hand side of the recurrence at seed offset zero, with all three coefficients symbolic.",
+      "definitions": "The three seed monomials pair each entry of the triple with the sum of the other two. Their coefficients are the corresponding field generators.",
+      "dependencies": "Section 10, p. 23, displays the recurrence. Section 5, p. 10, uses its seed-offset numerator in homogenization.",
+      "hypotheses": "The positivity of all three entries puts each entry and each complementary sum strictly between zero and the order.",
+      "nonvacuity": "At (1, 2, 3) the three terms use x1 times x5, x2 times x4, and x3 squared.",
+      "quantifiers": "For every proper type the three coordinate labels determine three summands, one for each free parameter.",
+      "scope_and_credit": "The labels on the coefficients follow the ordered type from Beluhov’s recurrence, including when two types differ by a permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree requirement remains in force for odd order. The index-weight numerator is even at every order.",
+      "clause": "degree_and_index",
+      "conclusion": "The admissible monomials generate the gauge subspace, with the parity weights imposed as well in odd order.",
+      "definitions": "The sums impose total degree n and index weight n times n minus one divided by two. The latter is the index weight of the seed product.",
+      "dependencies": "The constant and index gauge functions come from Section 2, p. 5. The exponent equality and span are in Section 5, pp. 10–11.",
+      "hypotheses": "Each exponent is a nonnegative integer. The degree sum bounds each by n, which accounts for the use of Fin (n + 1).",
+      "nonvacuity": "The all-ones exponent tuple has total degree n and index weight zero plus one through n minus one.",
+      "quantifiers": "For every order, the generating set ranges over every admissible exponent tuple and the subspace takes its full span over the coefficient field.",
+      "scope_and_credit": "The span uses the order-parity gauge functions selected by Beluhov in the paragraph immediately before Conjecture 3 on p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an even order the parity implication imposes no additional restriction. For order seven the two counts are four and three.",
+      "clause": "odd_parity",
+      "conclusion": "The exponent sums on each parity class equal the corresponding counts in the seed product, giving agreement with the parity gauges.",
+      "definitions": "The even-index sum equals (n + 1) divided by two. The odd-index sum equals (n - 1) divided by two, which is natural-number n divided by two when n is odd.",
+      "dependencies": "Section 2, p. 5, gives the odd-order parity indicator functions, and Section 5, p. 11, sets each weighted sum equal to that of the seed product.",
+      "hypotheses": "The implication in admissible has antecedent n modulo two equals one. The degree and index-weight conjuncts apply at both parities.",
+      "nonvacuity": "The all-ones tuple realizes both parity counts. The odd branch occurs for the proper type (1, 2, 4).",
+      "quantifiers": "The two parity sums apply to each admissible monomial when the order is odd. Both parities range over indices from zero through n minus one.",
+      "scope_and_credit": "Section 10, p. 24, explicitly carries this parity-dependent gauge choice to the proper Gale–Robinson types.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last index is n minus one, so the test i + 1 < n fails exactly there. The power n minus two is ordinary subtraction for proper types.",
+      "clause": "homogenized_map",
+      "conclusion": "Every input except the last becomes x0 times the next variable, and the last becomes the recurrence quadratic. The difference has the displayed sign.",
+      "definitions": "Multiplication on the left by x0 to the power n minus two times the quadratic is followed by subtraction of evaluation on the homogenized seed shift.",
+      "dependencies": "Section 5, p. 10, gives the homogenized map. The specialized recurrence quadratic is obtained from the displayed Gale–Robinson recurrence on p. 23.",
+      "hypotheses": "The proper order is at least six. The original subspace consists of homogeneous polynomials of degree n, as used in the homogenization.",
+      "nonvacuity": "For the seed product, the shifted product is x0 to the power n minus one times the quadratic times the remaining seed factors. The two terms in the difference agree.",
+      "quantifiers": "For each fixed type the formula gives a linear operator on all seed polynomials, with its restriction to the gauge subspace used by the source.",
+      "scope_and_credit": "The paper defines the restricted map on the gauge subspace. The ambient Lean operator has the same values on that subspace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial is included, as required for a kernel. At each parity the definition uses the corresponding gauge subspace.",
+      "clause": "restricted_kernel",
+      "conclusion": "The restriction determines the exact set of inputs of the universal reversal claim.",
+      "definitions": "The intersection of the gauge subspace with the ambient kernel consists exactly of the elements in the domain of the restriction that map to zero.",
+      "dependencies": "Section 5, p. 11, names the restricted kernel. Section 10, p. 24, imports that construction for every proper type.",
+      "hypotheses": "Kernel membership requires both the stated span condition and vanishing of the homogenized difference.",
+      "nonvacuity": "Section 5 identifies the nonzero product of all seed variables as a kernel member at every order. Its degree, weights and substitution identity persist for the specialized quadratic.",
+      "quantifiers": "For each type the inner quantifier considers every polynomial satisfying membership in that type’s restricted kernel.",
+      "scope_and_credit": "Beluhov specifies this kernel as the domain for both parts of Conjecture 4. Part (a) concerns the action on each of its elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two ends swap at every proper order. The middle index of an odd-order seed is fixed, and even-order indices pair without a middle index.",
+      "clause": "universal_reversal",
+      "conclusion": "The proposition is the positive universal identity of Conjecture 4(a). It asserts pointwise equality of polynomials under reversal.",
+      "definitions": "The algebra evaluation map sends each variable at position i to the one at position n minus one minus i, and every element of the coefficient field to itself.",
+      "dependencies": "Section 10, p. 24, states the reversal equality directly. Section 2 supplies the fixed formal coefficient field and the ordered seeds used on both sides.",
+      "hypotheses": "The implications assume properness and restricted-kernel membership. The source’s phrase in the setting of Conjecture 3 refers to that shared setup.",
+      "nonvacuity": "The seed product is a nonzero kernel member fixed by reversal. Section 5 also gives two nontrivial kernel basis elements at each of orders six and seven.",
+      "quantifiers": "For every proper ordered type and every polynomial in its restricted kernel, the conclusion asserts equality of that polynomial and its reversal.",
+      "scope_and_credit": "Beluhov poses the universal question in part (a). Part (b) on positive coefficients and its p. 25 strengthening on symmetrized unit coefficients are separate source entries.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5bc7fb44333ec9a42c63f7ffdc006ee55de3adf458c60840070dd038b930ce2",
+  "repository": "lean4human/L4H-20261210-061722-1B46-beluhov-2026-conjecture-4a-kernel-reversal",
+  "reviewer_operation": "site-review-83rgRH_hMzBYafsWipH0u88llD3sO9jxLp_txKpVhlY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed p. 24 statement and its preceding setup were checked against the recurrence and properness definition on pp. 23–24, the coefficient field and gauge basis on p. 5, and the homogenized operator and restricted kernel on pp. 10–11. All eight clauses give literal excerpts of the frozen README and exact Lean fragments. Together they cover the type and field, the quadratic, all monomial constraints, the restricted kernel, both universal quantifiers and the positive reversal equality. The separate dimension, positive-basis and symmetrized-basis statements have independent source coordinates.",
+  "source_digest": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c",
+  "target_id": "proposition"
+}

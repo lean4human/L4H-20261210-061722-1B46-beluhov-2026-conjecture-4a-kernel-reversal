@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type of order $n=n_1+n_2+n_3$. Thus its entries are pairwise distinct positive integers and $\\gcd(n_1,n_2,n_3)=1$.",
+      "id": "proper_type",
+      "lean_fragment": "structure BeluhovKernel.GRType where\n  n₁ : ℕ\n  n₂ : ℕ\n  n₃ : ℕ\n\ndef BeluhovKernel.order (t : BeluhovKernel.GRType) : ℕ :=\n  t.n₁ + t.n₂ + t.n₃\n\ndef BeluhovKernel.proper (t : BeluhovKernel.GRType) : Prop :=\n  0 < t.n₁ ∧ 0 < t.n₂ ∧ 0 < t.n₃ ∧\n  Nat.gcd t.n₁ (Nat.gcd t.n₂ t.n₃) = 1 ∧\n  t.n₁ ≠ t.n₂ ∧ t.n₁ ≠ t.n₃ ∧ t.n₂ ≠ t.n₃",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work over the rational function field $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ in three independent indeterminates. In the polynomial ring $K[x_0,\\ldots,x_{n-1}]$",
+      "id": "coefficient_field",
+      "lean_fragment": "abbrev BeluhovKernel.Parameters := MvPolynomial (Fin 3) ℚ\nabbrev BeluhovKernel.K := FractionRing BeluhovKernel.Parameters\n\nnoncomputable def BeluhovKernel.a : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 0)\n\nnoncomputable def BeluhovKernel.b : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 1)\n\nnoncomputable def BeluhovKernel.c : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$",
+      "id": "recurrence_quadratic",
+      "lean_fragment": "noncomputable def BeluhovKernel.x (n i : ℕ) : MvPolynomial (Fin n) BeluhovKernel.K :=\n  if h : i < n then X ⟨i, h⟩ else 0\n\nnoncomputable def BeluhovKernel.quadratic (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  C BeluhovKernel.a * BeluhovKernel.x (BeluhovKernel.order t) t.n₁ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₂ + t.n₃) +\n  C BeluhovKernel.b * BeluhovKernel.x (BeluhovKernel.order t) t.n₂ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₃ + t.n₁) +\n  C BeluhovKernel.c * BeluhovKernel.x (BeluhovKernel.order t) t.n₃ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₁ + t.n₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Upsilon^{\\boxtimes}$ be the $K$-linear span of the monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative integer exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$",
+      "id": "degree_and_index",
+      "lean_fragment": "abbrev BeluhovKernel.Exp (n : ℕ) := Fin n → Fin (n + 1)\n\n/-- Degree, index weight, and odd-order parity weights from the gauge basis. -/\ndef BeluhovKernel.admissible {n : ℕ} (d : BeluhovKernel.Exp n) : Prop :=\n  (∑ i : Fin n, (d i).val) = n ∧\n  (∑ i : Fin n, i.val * (d i).val) = n * (n - 1) / 2 ∧\n  (n % 2 = 1 →\n    (∑ i : Fin n, if i.val % 2 = 0 then (d i).val else 0) = (n + 1) / 2 ∧\n    (∑ i : Fin n, if i.val % 2 = 1 then (d i).val else 0) = n / 2)\n\nnoncomputable def BeluhovKernel.upsilon (n : ℕ) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin n) BeluhovKernel.K) :=\n  Submodule.span BeluhovKernel.K\n    (Set.range fun d : {d : BeluhovKernel.Exp n // BeluhovKernel.admissible d} =>\n      monomial (Finsupp.equivFunOnFinite.symm (fun i => (d.val i).val)) (1 : BeluhovKernel.K))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd $n$, also impose the following two conditions.\n$$\n\\sum_{\\substack{0\\le i<n\\\\2\\mid i}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\2\\nmid i}}d_i=\\frac{n-1}{2}.\n$$",
+      "id": "odd_parity",
+      "lean_fragment": "  (n % 2 = 1 →\n    (∑ i : Fin n, if i.val % 2 = 0 then (d i).val else 0) = (n + 1) / 2 ∧\n    (∑ i : Fin n, if i.val % 2 = 1 then (d i).val else 0) = n / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the linear map $\\phi_t$ on $\\Upsilon^{\\boxtimes}$ by the following formula.\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t).\n$$",
+      "id": "homogenized_map",
+      "lean_fragment": "noncomputable def BeluhovKernel.substitution (t : BeluhovKernel.GRType)\n    (i : Fin (BeluhovKernel.order t)) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  if h : i.val + 1 < BeluhovKernel.order t then\n    BeluhovKernel.x (BeluhovKernel.order t) 0 * X ⟨i.val + 1, h⟩\n  else BeluhovKernel.quadratic t\n\nnoncomputable def BeluhovKernel.phi (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K →ₗ[BeluhovKernel.K]\n      MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  LinearMap.mulLeft BeluhovKernel.K\n      (BeluhovKernel.x (BeluhovKernel.order t) 0 ^ (BeluhovKernel.order t - 2) *\n        BeluhovKernel.quadratic t) -\n    (aeval (BeluhovKernel.substitution t)).toLinearMap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$.",
+      "id": "restricted_kernel",
+      "lean_fragment": "noncomputable def BeluhovKernel.omega (t : BeluhovKernel.GRType) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K) :=\n  BeluhovKernel.upsilon (BeluhovKernel.order t) ⊓ LinearMap.ker (BeluhovKernel.phi t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every proper type $t$, does every $\\Phi\\in\\Omega_t^{\\boxtimes}$ satisfy the following identity?\n$$\n\\Phi(x_0,x_1,\\ldots,x_{n-1})=\\Phi(x_{n-1},x_{n-2},\\ldots,x_0).\n$$",
+      "id": "universal_reversal",
+      "lean_fragment": "noncomputable def BeluhovKernel.reverse (n : ℕ) :\n    MvPolynomial (Fin n) BeluhovKernel.K →ₐ[BeluhovKernel.K]\n      MvPolynomial (Fin n) BeluhovKernel.K :=\n  aeval (fun i : Fin n => (X i.rev : MvPolynomial (Fin n) BeluhovKernel.K))\n\n/-- Beluhov, arXiv:2602.24239v2, Conjecture 4(a), p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : BeluhovKernel.GRType, BeluhovKernel.proper t →\n    ∀ Φ : MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K,\n      Φ ∈ BeluhovKernel.omega t →\n        Φ = BeluhovKernel.reverse (BeluhovKernel.order t) Φ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47cc1d654d27266ee53824c0f83d6a78ee1d4428",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses every gauge-restricted kernel member as a polynomial over the rational function field, and asks that the seed-reversal algebra map fix it.",
+      "credit": "Nikolai Beluhov states Conjecture 4(a) in arXiv:2602.24239v2, §10, p. 24. His §5 bases give the cases at orders six and seven. Page 25 reports basis coefficient observations through order nine.",
+      "motivation": "Restricted invariant numerators encode the dependence of a Gale–Robinson sequence on its seed. The conjecture asks whether their values agree in the two orientations of the seed.",
+      "statement": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type of order $n=n_1+n_2+n_3$. Thus its entries are pairwise distinct positive integers and $\\gcd(n_1,n_2,n_3)=1$. Work over the rational function field $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ in three independent indeterminates. In the polynomial ring $K[x_0,\\ldots,x_{n-1}]$, put\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\n\nLet $\\Upsilon^{\\boxtimes}$ be the $K$-linear span of the monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative integer exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\nFor odd $n$, also impose the following two conditions.\n$$\n\\sum_{\\substack{0\\le i<n\\\\2\\mid i}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\2\\nmid i}}d_i=\\frac{n-1}{2}.\n$$\n\nDefine the linear map $\\phi_t$ on $\\Upsilon^{\\boxtimes}$ by the following formula.\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t).\n$$\nWrite $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$. For every proper type $t$, does every $\\Phi\\in\\Omega_t^{\\boxtimes}$ satisfy the following identity?\n$$\n\\Phi(x_0,x_1,\\ldots,x_{n-1})=\\Phi(x_{n-1},x_{n-2},\\ldots,x_0).\n$$",
+      "title": "Beluhov’s Conjecture 4(a) on reversal symmetry in the Gale–Robinson restricted kernel"
+    },
+    "zh": {
+      "contribution": "Lean 在三个独立系数的有理函数域上定义依阶数奇偶性受限的核，并将猜想表述为其中每个多项式在种子变量倒序下保持不变。",
+      "credit": "Nikolai Beluhov 在 arXiv:2602.24239v2 第 10 节第 24 页提出猜想 4(a)。第 5 节给出的基涵盖六阶和七阶，第 25 页报告至九阶的基系数现象。",
+      "motivation": "受限不变量的分子描述 Gale–Robinson 递推对种子变量的依赖。猜想问种子从两个方向读取时，每个分子的值是否都相同。",
+      "statement": "设 $t=(n_1,n_2,n_3)$ 是阶数为 $n=n_1+n_2+n_3$ 的适当 Gale–Robinson 类型，即三项都是正整数、两两不同，且 $\\gcd(n_1,n_2,n_3)=1$。取三个独立不定元上的有理函数域 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$。在多项式环 $K[x_0,\\ldots,x_{n-1}]$ 中令\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\n\n令 $\\Upsilon^{\\boxtimes}$ 为下述单项式 $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ 在 $K$ 上的线性张成空间，其中指数为非负整数且满足\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\n若 $n$ 为奇数，再要求\n$$\n\\sum_{\\substack{0\\le i<n\\\\2\\mid i}}d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\2\\nmid i}}d_i=\\frac{n-1}{2}.\n$$\n\n在 $\\Upsilon^{\\boxtimes}$ 上定义线性映射 $\\phi_t$ 如下。\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t).\n$$\n记 $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$。对每个适当类型 $t$ 和每个 $\\Phi\\in\\Omega_t^{\\boxtimes}$，是否都有下列恒等式？\n$$\n\\Phi(x_0,x_1,\\ldots,x_{n-1})=\\Phi(x_{n-1},x_{n-2},\\ldots,x_0).\n$$",
+      "title": "Gale–Robinson 受限核的变量倒序对称性（Beluhov 猜想 4(a)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061722-1B46-beluhov-2026-conjecture-4a-kernel-reversal",
+  "review_scope": {
+    "boundary_cases": "Properness forces n at least six and keeps all recurrence indices in range. The odd-order branch uses both parity sums. The last shifted variable is the quadratic, and the odd middle seed index is fixed.",
+    "correspondence": {
+      "conclusion": "Each polynomial in that restricted kernel equals its reversal, with its coefficient field fixed and each seed index sent to the opposite index.",
+      "correspondence": "The frozen lean target quantifies over proper GRType values and their restricted kernel members. It encodes the source equality using the coefficient-linear algebra evaluation at the reversed indices.",
+      "definitions": "The source recurrence determines the three-term quadratic. Sections 2 and 5 determine the gauge equations, homogenized substitution and kernel of the restricted linear map.",
+      "hypotheses": "The type has positive pairwise distinct entries and aggregate gcd one. The polynomial belongs to the kernel within the order-parity gauge span over three independent parameters.",
+      "reviewer": "site-review-83rgRH_hMzBYafsWipH0u88llD3sO9jxLp_txKpVhlY",
+      "scope": "The review covers the universal statement of Conjecture 4(a) for every proper type. The dimension prediction in Conjecture 3, part 4(b) and the p. 25 unit-coefficient strengthening have their own source coordinates.",
+      "source_statement": "The source is Beluhov, arXiv:2602.24239v2, §10, p. 24, Conjecture 4(a), with the gauge and restricted-kernel setup in the paragraph immediately before Conjecture 3."
+    },
+    "dependencies": "The correspondence uses the fixed paper’s §§2, 5 and 10 and the frozen README and Lean sources. Local review is textual, with target elaboration and acceptance assigned to the server.",
+    "domains": "The ordered type entries and exponent weights are natural numbers. Seed variables range over Fin n. The polynomial coefficients lie in the fraction field of the rational polynomial ring in three independent parameters.",
+    "nonvacuity": "The proper types (1, 2, 3) and (1, 2, 4) realize both parities. For every proper type the nonzero seed product belongs to the restricted kernel and is fixed by reversal.",
+    "preparer": "site-publication-47cc1d654d27266ee53824c0f83d6a78ee1d4428",
+    "reviewer": "site-review-83rgRH_hMzBYafsWipH0u88llD3sO9jxLp_txKpVhlY",
+    "source_sha256": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c",
+    "target_digest": "aed1965f9b765dd68e3c029fea87b6001260961e969bdeec3e5f8a318b3e4e7e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "§10, Conjecture 4(a), printed and PDF p. 24. The paragraph immediately before Conjecture 3 specifies the parity-dependent gauge space and the restricted kernel.",
+    "path": "README.md",
+    "prior_credit": "Beluhov poses the general assertion in Conjecture 4(a). His explicit bases in §5 give the reversal symmetry at orders six and seven, since reversal matches exponent tuples at equal coefficients in Tables 1–4 and fixes the product of the seed variables. On p. 25 he reports a basis coefficient pattern for proper types through order nine.",
+    "revision": "47cc1d654d27266ee53824c0f83d6a78ee1d4428",
+    "sha256": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c"
+  },
+  "source_digest": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c",
+  "sources": {
+    "README.md": {
+      "sha256": "3931fde678782e4af5ce36d09b996e33894a5e3328dfcf65190232582f358d3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.CommRing\nimport Mathlib.RingTheory.Localization.FractionRing\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\n\nopen MvPolynomial\nopen scoped BigOperators\n\nabbrev BeluhovKernel.Parameters := MvPolynomial (Fin 3) ℚ\nabbrev BeluhovKernel.K := FractionRing BeluhovKernel.Parameters\n\nnoncomputable def BeluhovKernel.a : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 0)\n\nnoncomputable def BeluhovKernel.b : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 1)\n\nnoncomputable def BeluhovKernel.c : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 2)\n\nstructure BeluhovKernel.GRType where\n  n₁ : ℕ\n  n₂ : ℕ\n  n₃ : ℕ\n\ndef BeluhovKernel.order (t : BeluhovKernel.GRType) : ℕ :=\n  t.n₁ + t.n₂ + t.n₃\n\ndef BeluhovKernel.proper (t : BeluhovKernel.GRType) : Prop :=\n  0 < t.n₁ ∧ 0 < t.n₂ ∧ 0 < t.n₃ ∧\n  Nat.gcd t.n₁ (Nat.gcd t.n₂ t.n₃) = 1 ∧\n  t.n₁ ≠ t.n₂ ∧ t.n₁ ≠ t.n₃ ∧ t.n₂ ≠ t.n₃\n\nabbrev BeluhovKernel.Exp (n : ℕ) := Fin n → Fin (n + 1)\n\n/-- Degree, index weight, and odd-order parity weights from the gauge basis. -/\ndef BeluhovKernel.admissible {n : ℕ} (d : BeluhovKernel.Exp n) : Prop :=\n  (∑ i : Fin n, (d i).val) = n ∧\n  (∑ i : Fin n, i.val * (d i).val) = n * (n - 1) / 2 ∧\n  (n % 2 = 1 →\n    (∑ i : Fin n, if i.val % 2 = 0 then (d i).val else 0) = (n + 1) / 2 ∧\n    (∑ i : Fin n, if i.val % 2 = 1 then (d i).val else 0) = n / 2)\n\nnoncomputable def BeluhovKernel.upsilon (n : ℕ) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin n) BeluhovKernel.K) :=\n  Submodule.span BeluhovKernel.K\n    (Set.range fun d : {d : BeluhovKernel.Exp n // BeluhovKernel.admissible d} =>\n      monomial (Finsupp.equivFunOnFinite.symm (fun i => (d.val i).val)) (1 : BeluhovKernel.K))\n\nnoncomputable def BeluhovKernel.x (n i : ℕ) : MvPolynomial (Fin n) BeluhovKernel.K :=\n  if h : i < n then X ⟨i, h⟩ else 0\n\nnoncomputable def BeluhovKernel.quadratic (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  C BeluhovKernel.a * BeluhovKernel.x (BeluhovKernel.order t) t.n₁ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₂ + t.n₃) +\n  C BeluhovKernel.b * BeluhovKernel.x (BeluhovKernel.order t) t.n₂ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₃ + t.n₁) +\n  C BeluhovKernel.c * BeluhovKernel.x (BeluhovKernel.order t) t.n₃ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₁ + t.n₂)\n\nnoncomputable def BeluhovKernel.substitution (t : BeluhovKernel.GRType)\n    (i : Fin (BeluhovKernel.order t)) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  if h : i.val + 1 < BeluhovKernel.order t then\n    BeluhovKernel.x (BeluhovKernel.order t) 0 * X ⟨i.val + 1, h⟩\n  else BeluhovKernel.quadratic t\n\nnoncomputable def BeluhovKernel.phi (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K →ₗ[BeluhovKernel.K]\n      MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  LinearMap.mulLeft BeluhovKernel.K\n      (BeluhovKernel.x (BeluhovKernel.order t) 0 ^ (BeluhovKernel.order t - 2) *\n        BeluhovKernel.quadratic t) -\n    (aeval (BeluhovKernel.substitution t)).toLinearMap\n\n/-- The kernel of the homogenized map restricted to the gauge-weight subspace. -/\nnoncomputable def BeluhovKernel.omega (t : BeluhovKernel.GRType) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K) :=\n  BeluhovKernel.upsilon (BeluhovKernel.order t) ⊓ LinearMap.ker (BeluhovKernel.phi t)\n\n/-- Reverse the seed-variable indices while fixing the coefficient field. -/\nnoncomputable def BeluhovKernel.reverse (n : ℕ) :\n    MvPolynomial (Fin n) BeluhovKernel.K →ₐ[BeluhovKernel.K]\n      MvPolynomial (Fin n) BeluhovKernel.K :=\n  aeval (fun i : Fin n => (X i.rev : MvPolynomial (Fin n) BeluhovKernel.K))\n\n/-- Beluhov, arXiv:2602.24239v2, Conjecture 4(a), p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : BeluhovKernel.GRType, BeluhovKernel.proper t →\n    ∀ Φ : MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K,\n      Φ ∈ BeluhovKernel.omega t →\n        Φ = BeluhovKernel.reverse (BeluhovKernel.order t) Φ\n",
+    "state": "preparing",
+    "target_digest": "aed1965f9b765dd68e3c029fea87b6001260961e969bdeec3e5f8a318b3e4e7e"
+  },
+  "target_id": "proposition"
+}
